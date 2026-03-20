@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Spice Trade Adventure</title>
+    <link type="text/css" href="res/css/index.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-content">
+                <h1><i class="fas fa-pepper-hot"></i> Spice Trade Adventure</h1>
+                <p class="subtitle">Discover the Age of Exploration through the lucrative spice trade!</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-container">
+            <!-- Game Introduction -->
+            <section class="intro-section">
+                <div class="intro-card">
+                    <h2><i class="fas fa-compass"></i> Welcome, Explorer!</h2>
+                    <p>Welcome to the 15th century, a time of great exploration and discovery. As a spice merchant, you'll travel between continents, buy and sell precious spices, avoid pirates, and build your trading empire.</p>
+                    
+                    <div class="learning-objectives">
+                        <h3><i class="fas fa-graduation-cap"></i> Learning Objectives</h3>
+                        <ul>
+                            <li>Understand the historical significance of the spice trade</li>
+                            <li>Identify major spice-producing regions and trade routes</li>
+                            <li>Learn about economic principles of supply and demand</li>
+                            <li>Explore the challenges faced by early explorers</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Difficulty Selection -->
+            <section class="difficulty-section">
+                <div class="difficulty-card">
+                    <h2><i class="fas fa-sliders-h"></i> Select Difficulty</h2>
+                    <p>Choose a difficulty level to begin your adventure. This affects starting capital, spice prices, and pirate encounters.</p>
+                    
+                    <div class="difficulty-options">
+                        <div class="difficulty-option" data-difficulty="easy">
+                            <div class="difficulty-icon">
+                                <i class="fas fa-ship"></i>
+                            </div>
+                            <h3>Easy</h3>
+                            <p>High starting capital, stable prices, fewer pirates</p>
+                            <div class="difficulty-stats">
+                                <span><i class="fas fa-coins"></i> $10,000</span>
+                                <span><i class="fas fa-shield-alt"></i> Low Risk</span>
+                            </div>
+                        </div>
+                        
+                        <div class="difficulty-option" data-difficulty="medium">
+                            <div class="difficulty-icon">
+                                <i class="fas fa-anchor"></i>
+                            </div>
+                            <h3>Medium</h3>
+                            <p>Moderate capital, fluctuating prices, occasional pirates</p>
+                            <div class="difficulty-stats">
+                                <span><i class="fas fa-coins"></i> $7,500</span>
+                                <span><i class="fas fa-shield-alt"></i> Medium Risk</span>
+                            </div>
+                        </div>
+                        
+                        <div class="difficulty-option" data-difficulty="hard">
+                            <div class="difficulty-icon">
+                                <i class="fas fa-skull-crossbones"></i>
+                            </div>
+                            <h3>Hard</h3>
+                            <p>Low capital, volatile prices, frequent pirate attacks</p>
+                            <div class="difficulty-stats">
+                                <span><i class="fas fa-coins"></i> $5,000</span>
+                                <span><i class="fas fa-shield-alt"></i> High Risk</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="start-game-container">
+                        <button id="startGameBtn" class="start-game-btn" disabled>
+                            <i class="fas fa-play-circle"></i> Start Your Adventure
+                        </button>
+                        <p class="hint">Please select a difficulty level first</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Stats -->
+            <section class="stats-section">
+                <div class="stats-card">
+                    <h2><i class="fas fa-chart-line"></i> Quick Stats</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Trade Routes</h4>
+                                <p>8 Major Routes</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-pepper-hot"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Spices</h4>
+                                <p>6 Rare Spices</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-landmark"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Trading Ports</h4>
+                                <p>12 Historical Ports</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Historical Period</h4>
+                                <p>15th-17th Century</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="game-footer">
+            <div class="footer-content">
+                <p>Designed for 7th Grade History Education | Age of Discovery Spice Trade</p>
+                <p class="footer-links">
+                    <a href="#" id="instructionsLink"><i class="fas fa-question-circle"></i> Game Instructions</a>
+                    <a href="#" id="aboutLink"><i class="fas fa-info-circle"></i> About</a>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Instructions Modal -->
+    <div id="instructionsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-book"></i> Game Instructions</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <h3>How to Play</h3>
+                <ol>
+                    <li><strong>Select a Difficulty</strong>: Choose between Easy, Medium, or Hard to start your adventure.</li>
+                    <li><strong>Travel Between Ports</strong>: Use the map to travel between historical trading ports.</li>
+                    <li><strong>Buy Low, Sell High</strong>: Purchase spices where they're cheap and sell where they're expensive.</li>
+                    <li><strong>Manage Your Ship</strong>: Keep your ship repaired and watch for pirates!</li>
+                    <li><strong>Build Your Empire</strong>: Grow your trading business to become the most successful spice merchant.</li>
+                </ol>
+                
+                <h3>Game Features</h3>
+                <ul>
+                    <li><strong>Historical Accuracy</strong>: Real ports, spices, and trade routes from the Age of Discovery</li>
+                    <li><strong>Dynamic Economy</strong>: Spice prices change based on supply and demand</li>
+                    <li><strong>Pirate Encounters</strong>: Face challenges from historical pirate groups</li>
+                    <li><strong>Educational Content</strong>: Learn about history, geography, and economics</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-info-circle"></i> About This Game</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p><strong>Spice Trade Adventure</strong> is an educational game designed for 7th grade students to learn about the Age of Discovery and the historical spice trade.</p>
+                
+                <h3>Educational Goals</h3>
+                <p>This game helps students understand:</p>
+                <ul>
+                    <li>The economic motivations behind European exploration</li>
+                    <li>Major spice-producing regions and their importance</li>
+                    <li>The challenges of long-distance trade in the 15th-17th centuries</li>
+                    <li>The impact of the spice trade on world history and globalization</li>
+                </ul>
+                
+                <h3>Historical Context</h3>
+                <p>During the Age of Discovery (15th-17th centuries), European powers sought direct trade routes to Asia to obtain valuable spices like pepper, cinnamon, and cloves. This led to unprecedented exploration, colonization, and cultural exchange.</p>
+                
+                <div class="credits">
+                    <p><strong>Credits:</strong> Educational Game for History Class | Designed by Educational Game Developers</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="res/js/index.js"></script>
+</body>
+</html>

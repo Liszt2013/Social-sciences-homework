@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Spice Trade Adventure - Game</title>
+    <link type="text/css" href="res/css/index.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="game-page">
+    <div id="gameApp">
+        <!-- Game Header with Stats -->
+        <header class="game-header">
+            <div class="game-stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label"><i class="fas fa-coins"></i> Capital:</span>
+                    <span id="capitalAmount" class="stat-value">$10,000</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label"><i class="fas fa-calendar-day"></i> Day:</span>
+                    <span id="currentDay" class="stat-value">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label"><i class="fas fa-map-marker-alt"></i> Location:</span>
+                    <span id="currentLocation" class="stat-value">Lisbon, Portugal</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label"><i class="fas fa-ship"></i> Ship Health:</span>
+                    <span id="shipHealth" class="stat-value">100%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label"><i class="fas fa-skull-crossbones"></i> Difficulty:</span>
+                    <span id="difficultyDisplay" class="stat-value">Easy</span>
+                </div>
+                <button id="backToMenu" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Main Menu
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main">
+            <!-- Left Panel: Map and Navigation -->
+            <div class="left-panel">
+                <div class="map-container">
+                    <h2><i class="fas fa-map"></i> Spice Trade Map</h2>
+                    <div class="map-display" id="worldMap">
+                        <!-- Map will be generated with JavaScript -->
+                        <div class="map-background"></div>
+                        <div class="trade-routes"></div>
+                        
+                        <!-- Port Markers (will be positioned via CSS/JS) -->
+                        <div class="port-marker" data-port="lisbon" style="top: 45%; left: 35%;">
+                            <div class="port-dot"></div>
+                            <div class="port-name">Lisbon</div>
+                        </div>
+                        <div class="port-marker" data-port="venice" style="top: 42%; left: 48%;">
+                            <div class="port-dot"></div>
+                            <div class="port-name">Venice</div>
+                        </div>
+                        <div class="port-marker" data-port="constantinople" style="top: 40%; left: 55%;">
+                            <div class="port-dot"></div>
+                            <div class="port-name">Constantinople</div>
+                        </div>
+                        <div class="port-marker" data-port="alexandria" style="top: 45%; left: 58%;">
+                            <div class="port-dot"></div>
+                            <div class="port-name">Alexandria</div>
+                        </div>
+                        <div class="port-marker" data-port="calicut" style="top: 55%; left: 70%;">
+                            <div class="port-dot"></div>
+                            <div class="port-name">Calicut</div>
+                        </div>
+                        <div class="port-marker" data-port="malacca" style="top: 60%; left: 78%;">
+                            <div class="port-dot"></div>
+                            <div class="port-name">Malacca</div>
+                        </div>
+                        <div class="port-marker" data-port="goa" style="top: 52%; left: 68%;">
+                            <div class="port-dot"></div>
+                            <div class="port-name">Goa</div>
+                        </div>
+                        <div class="port-marker" data-port="moluccas" style="top: 65%; left: 85%;">
+                            <div class="port-dot"></div>
+                            <div class="port-name">Moluccas</div>
+                        </div>
+                        
+                        <!-- Current Ship Position -->
+                        <div class="ship-position" id="shipPosition" style="top: 45%; left: 35%;">
+                            <i class="fas fa-ship"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="map-controls">
+                        <button id="travelBtn" class="map-btn">
+                            <i class="fas fa-ship"></i> Travel to Port
+                        </button>
+                        <button id="repairShipBtn" class="map-btn">
+                            <i class="fas fa-tools"></i> Repair Ship ($500)
+                        </button>
+                        <button id="nextDayBtn" class="map-btn">
+                            <i class="fas fa-forward"></i> Next Day
+                        </button>
+                    </div>
+                    
+                    <div class="port-info" id="currentPortInfo">
+                        <h3>Current Port: Lisbon</h3>
+                        <p><strong>Country:</strong> Portugal</p>
+                        <p><strong>Historical Significance:</strong> Starting point for many Portuguese expeditions to Asia during the Age of Discovery.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Panel: Trading and Events -->
+            <div class="right-panel">
+                <!-- Spice Market -->
+                <div class="market-container">
+                    <h2><i class="fas fa-shopping-cart"></i> Spice Market</h2>
+                    <div class="market-info">
+                        <p>Buy and sell precious spices. Prices change daily based on supply and demand.</p>
+                    </div>
+                    
+                    <div class="spices-list" id="spicesList">
+                        <!-- Spice items will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="trading-controls">
+                        <div class="trade-action">
+                            <button id="buySpiceBtn" class="trade-btn buy-btn">
+                                <i class="fas fa-coins"></i> Buy Selected
+                            </button>
+                            <button id="sellSpiceBtn" class="trade-btn sell-btn">
+                                <i class="fas fa-money-bill-wave"></i> Sell Selected
+                            </button>
+                        </div>
+                        <div class="quantity-control">
+                            <label for="tradeQuantity">Quantity:</label>
+                            <input type="number" id="tradeQuantity" min="1" max="100" value="1">
+                            <button id="maxQuantityBtn" class="small-btn">Max</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Player Inventory -->
+                <div class="inventory-container">
+                    <h2><i class="fas fa-warehouse"></i> Your Inventory</h2>
+                    <div class="inventory-stats">
+                        <div class="inventory-stat">
+                            <span>Ship Capacity:</span>
+                            <span id="shipCapacity">100 / 100 units</span>
+                        </div>
+                        <div class="inventory-stat">
+                            <span>Total Value:</span>
+                            <span id="inventoryValue">$0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="inventory-items" id="playerInventory">
+                        <!-- Inventory items will be populated by JavaScript -->
+                        <div class="empty-inventory">
+                            <i class="fas fa-box-open"></i>
+                            <p>Your inventory is empty. Buy some spices to start trading!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Event Log -->
+                <div class="events-container">
+                    <h2><i class="fas fa-scroll"></i> Event Log</h2>
+                    <div class="events-log" id="eventsLog">
+                        <div class="event-item">
+                            <span class="event-time">Day 1:</span>
+                            <span class="event-text">Welcome to the Spice Trade! You start your journey in Lisbon, Portugal.</span>
+                        </div>
+                    </div>
+                    <button id="clearEventsBtn" class="small-btn">Clear Log</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Panel: Game Messages and Pirate Events -->
+        <div class="bottom-panel">
+            <div class="message-container" id="gameMessages">
+                <h3><i class="fas fa-bullhorn"></i> Game Messages</h3>
+                <div class="messages-list" id="messagesList">
+                    <div class="message">Market prices updated for today.</div>
+                </div>
+            </div>
+            
+            <!-- Pirate Encounter (hidden by default) -->
+            <div class="pirate-encounter hidden" id="pirateEncounter">
+                <div class="pirate-header">
+                    <i class="fas fa-skull-crossbones"></i>
+                    <h3>Pirate Attack!</h3>
+                    <i class="fas fa-skull-crossbones"></i>
+                </div>
+                <div class="pirate-content">
+                    <p id="pirateMessage">Pirates are attacking your ship! They demand your spices or gold.</p>
+                    <div class="pirate-options">
+                        <button id="fightPiratesBtn" class="pirate-btn fight-btn">
+                            <i class="fas fa-fist-raised"></i> Fight Pirates
+                        </button>
+                        <button id="surrenderSpiceBtn" class="pirate-btn surrender-btn">
+                            <i class="fas fa-hand-holding"></i> Surrender 20% of Spices
+                        </button>
+                        <button id="payPiratesBtn" class="pirate-btn pay-btn">
+                            <i class="fas fa-coins"></i> Pay $500
+                        </button>
+                    </div>
+                    <div class="pirate-outcome hidden" id="pirateOutcome">
+                        <h4>Battle Outcome</h4>
+                        <p id="outcomeMessage"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Travel Modal -->
+    <div id="travelModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-ship"></i> Travel to Another Port</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Select a destination port for your journey. Travel takes time and carries risks.</p>
+                
+                <div class="ports-list" id="travelPortsList">
+                    <!-- Ports will be populated by JavaScript -->
+                </div>
+                
+                <div class="travel-info">
+                    <h4>Travel Details:</h4>
+                    <p><strong>Current Port:</strong> <span id="travelCurrentPort">Lisbon</span></p>
+                    <p><strong>Days to Travel:</strong> <span id="travelDays">0</span> days</p>
+                    <p><strong>Risk of Pirates:</strong> <span id="travelRisk">Low</span></p>
+                    <p class="warning"><i class="fas fa-exclamation-triangle"></i> Traveling consumes ship durability.</p>
+                </div>
+                
+                <button id="confirmTravelBtn" class="modal-action-btn">Begin Journey</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameOverModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="gameOverTitle"><i class="fas fa-flag-checkered"></i> Game Complete</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="game-result" id="gameResult">
+                    <!-- Game result will be shown here -->
+                </div>
+                <div class="final-stats">
+                    <h4>Final Statistics</h4>
+                    <div class="stats-grid-final">
+                        <div class="final-stat">
+                            <span>Days Survived:</span>
+                            <span id="finalDays">1</span>
+                        </div>
+                        <div class="final-stat">
+                            <span>Final Capital:</span>
+                            <span id="finalCapital">$0</span>
+                        </div>
+                        <div class="final-stat">
+                            <span>Ports Visited:</span>
+                            <span id="finalPorts">1</span>
+                        </div>
+                        <div class="final-stat">
+                            <span>Pirates Encountered:</span>
+                            <span id="finalPirates">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-over-actions">
+                    <button id="playAgainBtn" class="modal-action-btn">Play Again</button>
+                    <button id="mainMenuBtn" class="modal-action-btn secondary">Main Menu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="res/js/game.js"></script>
+    <script src="res/js/map.js"></script>
+</body>
+</html>
